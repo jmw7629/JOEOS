@@ -12,3 +12,10 @@
 - 2026-12-19 · Attendance model: family `{days:[weekday ints], extra:[dates], skip:[dates]}`; a kid comes on d when not skipped and (weekday in days or d in extra). Tapping a weekly day in the picker toggles skip; tapping any other day toggles extra.
 - 2026-12-19 · noeticbyte.com DNS is at Hostinger (dns-parking.com nameservers); not on the Vercel or Netlify accounts this session can reach. Netlify custom domains can't be added through the Netlify MCP tools: the owner adds them in the Netlify UI. Blissful Littles goes on its own subdomain (separate origin), never a path under noeticbyte.com, so storage and sign-ins stay apart.
 - 2026-12-19 · The NoeticByte repo's services/claude-owner already enforces "a personal Claude subscription may not power AI for other people" (owner account only). Blissful Littles' assistant must use an Anthropic API key, not that service.
+
+## 2026-12-19 — Peony (in-app helper) & tours
+- Helper modules for Netlify Functions live in `netlify/lib/`, never `netlify/functions/` (every top-level file there becomes its own function).
+- Peony acts only through the same `staffOp` ops as the buttons (injected as `h.run`), so every action gets push alerts and a server-built Undo. Model output = one flat JSON-schema action shape (all fields required, unused = ""/[]/-1/0) so it works for both structured-output paths (owner's claude-owner `/structured` and the API).
+- Custom look is sanitized server-side (`cleanLook`): no url()/@import/expression, 12KB cap. Parents see it too.
+- `#sheet-body` is reused by every sheet: use `el.onclick=` (reset in openSheet/closeSheet), not addEventListener, for multi-step sheets or old step handlers stack up.
+- Tour/test scripts: set `localStorage bl:welcomed / bl:toured-p` via addInitScript to skip the first-run wizard.

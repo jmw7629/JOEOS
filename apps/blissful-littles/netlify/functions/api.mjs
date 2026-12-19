@@ -3,6 +3,7 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 import webpush from "web-push";
+import { peony, peonyMode } from "../lib/peony.mjs";
 
 const DAY = 86400000;
 const COLS = ["families", "kids", "pays", "rems", "msgs"];
@@ -61,7 +62,8 @@ async function who(req) {
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || url.searchParams.get("t");
   const d = unsign(tok, st.secret);
   if (!d) return { st };
-  if (d.r === "s" && d.pv === st.pv) return { st, staff: true };
+  if (d.r === "s" && d.u === "n") { if (st.nikki && d.pv === st.nikki.pv) return { st, staff: true, user: "n" }; return { st }; }
+  if (d.r === "s" && d.pv === st.pv) return { st, staff: true, user: "o" };
   if (d.r === "p") {
     const fams = await read("families", []);
     const f = fams.find((x) => x.id === d.f && x.inv === d.v && x.inviteHash);
@@ -71,7 +73,15 @@ async function who(req) {
 }
 
 /* ── views ── */
-const pub = (st) => ({ teacher: st.teacher, daycare: st.daycare, palette: st.palette });
+const pub = (st) => ({ teacher: st.teacher, daycare: st.daycare, palette: st.palette, look: st.look || {} });
+// Custom look (set in Studio or by Peony): CSS that can't fetch anything, words, choices, a notice board.
+function cleanLook(l) {
+  const list = (a, n, m) => (Array.isArray(a) ? a : []).map((x) => str(x, m).trim()).filter(Boolean).slice(0, n);
+  const css = str(l?.css, 12000).replace(/<\/?style/gi, "").replace(/@import[^;]*;?/gi, "").replace(/url\s*\([^)]*\)/gi, "none").replace(/expression\s*\(|behavior\s*:|javascript:/gi, "");
+  const chips = {};
+  for (const k of STAFF_KINDS) { const c = list(l?.chips?.[k], 12, 60); if (c.length) chips[k] = c; }
+  return { css, tagline: str(l?.tagline, 80).trim(), board: str(l?.board, 600).trim(), quick: list(l?.quick, 12, 80), chips };
+}
 const cleanFam = ({ inviteHash, inv, ...f }) => ({ ...f, invited: !!inviteHash });
 const dateKeys = (n) => {
   const out = [];
@@ -94,7 +104,7 @@ async function logsFor(days, kidIds) {
 async function state(ctx) {
   const [families, kids, pays, rems, msgs] = await Promise.all(COLS.map((c) => read(c, [])));
   if (ctx.staff) {
-    return { role: "staff", settings: pub(ctx.st), families: families.map(cleanFam), kids, pays, rems, msgs, logs: await logsFor(45) };
+    return { role: "staff", me: ctx.user, hasNikki: !!ctx.st.nikki, nikkiInvited: !!(ctx.st.nikkiInvite && ctx.st.nikkiInvite.exp > Date.now()), peony: peonyMode(ctx), settings: pub(ctx.st), families: families.map(cleanFam), kids, pays, rems, msgs, logs: await logsFor(45) };
   }
   const myKids = kids.filter((k) => k.familyId === ctx.fid);
   const ids = myKids.map((k) => k.id);
@@ -186,6 +196,7 @@ async function staffOp(op, b, ctx, origin) {
       const s = await mutate("settings", null, (st) => {
         if (b.teacher) st.teacher = str(b.teacher, 60);
         if (b.daycare) st.daycare = str(b.daycare, 80);
+        if (b.look && typeof b.look === "object") st.look = cleanLook({ ...(st.look || {}), ...b.look });
         if (PALETTES.includes(b.palette)) st.palette = b.palette;
         return pub(st);
       });
@@ -193,13 +204,33 @@ async function staffOp(op, b, ctx, origin) {
     }
     case "password": {
       if (String(b.next || "").length < 6) throw new Error("Choose at least 6 characters.");
-      if (!same(hashPw(b.current, ctx.st.salt), ctx.st.hash)) { await sleep(700); return { error: "That current password is not right." }; }
-      const pv = ctx.st.pv + 1;
-      await mutate("settings", null, (st) => { st.salt = rand(16); st.hash = hashPw(b.next, st.salt); st.pv = pv; });
-      return { token: sign({ r: "s", pv, exp: Date.now() + 120 * DAY }, ctx.st.secret) };
+      const mine = ctx.user === "n" ? ctx.st.nikki : ctx.st, other = ctx.user === "n" ? ctx.st : ctx.st.nikki;
+      if (!same(hashPw(b.current, mine.salt), mine.hash)) { await sleep(700); return { error: "That current password is not right." }; }
+      if (other && same(hashPw(b.next, other.salt), other.hash)) return { error: "Please choose a password that is different from the other login." };
+      const pv = mine.pv + 1;
+      await mutate("settings", null, (st) => { const t = ctx.user === "n" ? st.nikki : st; t.salt = rand(16); t.hash = hashPw(b.next, t.salt); t.pv = pv; });
+      return { token: sign({ r: "s", u: ctx.user, pv, exp: Date.now() + 120 * DAY }, ctx.st.secret) };
+    }
+    case "staffinvite": {
+      if (ctx.user !== "o") throw new Error("not allowed");
+      const token = rand(24);
+      await mutate("settings", null, (st) => { st.nikkiInvite = { hash: sha(token), exp: Date.now() + 7 * DAY }; });
+      return { link: origin + "/?staff=" + token };
+    }
+    case "staffrevoke": {
+      if (ctx.user !== "o") throw new Error("not allowed");
+      await mutate("settings", null, (st) => { st.nikki = null; st.nikkiInvite = null; });
+      return {};
     }
     case "msg": return addMsg(b, "staff");
     case "read": return markRead(b.familyId, "parent");
+    case "multi": {
+      for (const s of (Array.isArray(b.steps) ? b.steps : []).slice(0, 10)) {
+        if (!["put", "del", "unlog", "settings"].includes(s?.op)) throw new Error("bad step");
+        await staffOp(s.op, s, ctx, origin);
+      }
+      return {};
+    }
   }
   throw new Error("unknown op");
 }
@@ -317,8 +348,22 @@ export default async (req, context) => {
       const b = await req.json();
       const st = await read("settings", null);
       if (!st) return fail("Not set up yet.", 404);
-      if (!same(hashPw(b.password, st.salt), st.hash)) { await sleep(800); return fail("That password is not right.", 403); }
-      return json({ token: sign({ r: "s", pv: st.pv, exp: Date.now() + 120 * DAY }, st.secret) });
+      if (same(hashPw(b.password, st.salt), st.hash)) return json({ token: sign({ r: "s", u: "o", pv: st.pv, exp: Date.now() + 120 * DAY }, st.secret) });
+      if (st.nikki && same(hashPw(b.password, st.nikki.salt), st.nikki.hash)) return json({ token: sign({ r: "s", u: "n", pv: st.nikki.pv, exp: Date.now() + 120 * DAY }, st.secret) });
+      await sleep(800); return fail("That password is not right.", 403);
+    }
+
+    if (route === "staffjoin" && req.method === "POST") {
+      const b = await req.json();
+      const st = await read("settings", null);
+      const inv = st?.nikkiInvite;
+      if (!inv || inv.exp < Date.now() || !same(inv.hash, sha(b.token))) { await sleep(600); return fail("This link is no longer active. Ask for a new one.", 403); }
+      if (b.check) return json({ ok: true, teacher: st.teacher, settings: pub(st) });
+      if (String(b.password || "").length < 6) return fail("Choose at least 6 characters.");
+      if (same(hashPw(b.password, st.salt), st.hash)) return fail("Please choose a password that is different from the other login.");
+      const pv = (st.nikki?.pv || 0) + 1, salt = rand(16);
+      await mutate("settings", null, (s2) => { s2.nikki = { salt, hash: hashPw(b.password, salt), pv }; s2.nikkiInvite = null; });
+      return json({ token: sign({ r: "s", u: "n", pv, exp: Date.now() + 120 * DAY }, st.secret) });
     }
 
     if (route === "join" && req.method === "POST") {
@@ -365,6 +410,20 @@ export default async (req, context) => {
       const alert = await alertFor(b, ctx, out);
       if (alert) await later(notify(alert.target, alert.msg, url.origin));
       return json(out);
+    }
+
+    if (route === "peony" && req.method === "POST") {
+      if (!ctx.staff) return fail("not allowed", 403);
+      if (peonyMode(ctx) !== "ready") return fail("not_connected", 503);
+      const b = await req.json();
+      const run = async (x) => {
+        const out = await staffOp(x.op, x, ctx, url.origin);
+        const alert = await alertFor(x, ctx, out);
+        if (alert) later(notify(alert.target, alert.msg, url.origin));
+        return out;
+      };
+      try { return json(await peony(b, ctx, { run, read, pics, rand, okDate, nearToday, cleanLook })); }
+      catch (e) { return json({ reply: String(e?.message || e), done: [], failed: true }); }
     }
 
     if (route === "photo" && req.method === "POST") {
