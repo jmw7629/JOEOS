@@ -10,3 +10,5 @@
 
 - 2026-12-19 · Blissful Littles: the app script is wrapped in a `{ }` block, so Playwright `page.evaluate` cannot see `S`, `today`, `call`. Seed tests via `fetch('/api/do')` with the token from localStorage. Server item ids must match `^[\w-]{4,40}$` (short ids like `f1` get "bad item").
 - 2026-12-19 · Attendance model: family `{days:[weekday ints], extra:[dates], skip:[dates]}`; a kid comes on d when not skipped and (weekday in days or d in extra). Tapping a weekly day in the picker toggles skip; tapping any other day toggles extra.
+- 2026-12-19 · noeticbyte.com DNS is at Hostinger (dns-parking.com nameservers); not on the Vercel or Netlify accounts this session can reach. Netlify custom domains can't be added through the Netlify MCP tools: the owner adds them in the Netlify UI. Blissful Littles goes on its own subdomain (separate origin), never a path under noeticbyte.com, so storage and sign-ins stay apart.
+- 2026-12-19 · The NoeticByte repo's services/claude-owner already enforces "a personal Claude subscription may not power AI for other people" (owner account only). Blissful Littles' assistant must use an Anthropic API key, not that service.
