@@ -56,3 +56,29 @@ use whatever address the page was opened at, so send them from the new address.
 - Payments are recorded, not charged. Card or bank payments would need Stripe.
 - Alerts go to devices with the portal installed and alerts turned on. Anyone who never installs it won't get alerts; SMS (e.g. Twilio) would cover them.
 - Blobs suit one teacher and a few dozen families. Past that, move to a database (Netlify DB / Postgres).
+
+## Peony, the helper
+
+Peony is the pink flower in the bottom right corner, and it only shows on the two staff logins. She answers questions and can do anything the buttons can do: record the day, add photos, add families, children, reminders and payments, write notes to families, change settings, change the look, put up a notice board, and edit the families' quick notes. Every change she makes gets an Undo.
+
+There are two logins, and both look the same:
+
+| Login | How it's made | What Peony runs on |
+|---|---|---|
+| The first login (the owner's) | The original setup password | The owner's own Claude, through the `claude-owner` service on their server |
+| Nikki's login | Studio → "Nikki's own login" → one-time link, valid for 7 days | An Anthropic API key |
+
+Set these in Netlify under Project configuration → Environment variables (Functions scope):
+
+- `OWNER_CLAUDE_URL`: the HTTPS address of the claude-owner service, for example `https://api.noeticbyte.com/claude-owner`
+- `OWNER_CLAUDE_TOKEN`: the token from that service's `.env`
+- `OWNER_CLAUDE_MODEL`: optional
+- `ANTHROPIC_API_KEY`: the key for Nikki's login. Set a monthly spend limit in the Claude Console.
+
+If neither is set, Peony politely says she isn't connected yet, and everything else in the app works normally.
+
+## First run, the tour and the guide
+
+- Staff see a 5-step welcome the first time, then can take the tour. Parents get a short tour of their own.
+- Menu → "How to use the app" opens step-by-step instructions with screenshots, stored in `public/guide/`.
+- Menu → "Show me around" replays the tour.

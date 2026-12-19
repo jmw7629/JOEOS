@@ -284,12 +284,77 @@ h1,h2{letter-spacing:-.01em}
 .btn.clay,.btn.sage{box-shadow:inset 0 -3px 0 #00000026}
 .ribbon{border-radius:999px 999px 22px 22px;padding:16px 22px}
 .sig{font-family:Fraunces,serif;font-style:italic;opacity:.85;margin-top:22px}
+/* peony */
+.peony-fab{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:12;display:flex;align-items:center;gap:8px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--card);color:var(--ink);font-weight:800;font-size:17px;box-shadow:0 14px 34px -12px #b8406a88,inset 0 0 0 2px light-dark(#f6d3dd,#5a3340);transition:transform .15s}
+.peony-fab:active{transform:scale(.96)}
+.peony-fab svg{width:46px;height:46px;animation:bloom 5s ease-in-out infinite}
+@keyframes bloom{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) scale(1.04)}}
+#pe{max-width:760px;height:min(92vh,900px)}
+#pe .pe-wrap{display:flex;flex-direction:column;height:100%;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
+.pe-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pe-h svg{width:44px;height:44px}.pe-h b{font-family:Fraunces,serif;font-size:24px}.pe-h small{display:block;color:var(--soft);font-size:14px;font-weight:700}
+.pe-h .close{margin-left:auto}.pe-h .btn{white-space:nowrap}.pe-h>div{flex:1}
+.pe-thread{flex:1;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.pm{display:flex;gap:10px;align-items:flex-start;max-width:92%}
+.pm.me{align-self:flex-end;background:var(--clay);color:var(--clay-ink);padding:10px 16px;border-radius:22px 22px 6px 22px;flex-direction:column;gap:2px}
+.pm.me small{opacity:.85;font-size:14px}
+.pm.pe>svg{width:34px;height:34px;flex:none}
+.pm.pe>div{background:light-dark(#fbe9ee,#3a2630);padding:10px 16px;border-radius:22px 22px 22px 6px;display:flex;flex-direction:column;gap:8px}
+.pm p{white-space:pre-wrap}
+.pc{background:var(--card);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:15px;box-shadow:var(--sh)}
+.pc>span{flex:1 1 180px}.pc img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.pc button,.pc a{min-height:40px;padding:4px 14px;border-radius:12px;background:var(--bg);font-weight:800;font-size:15px;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.pc button.go{background:var(--clay);color:var(--clay-ink);box-shadow:none}
+.pc textarea{width:100%;min-height:90px;font-size:16px}
+.pc em{color:var(--soft);font-size:14px}
+.pe-dots{display:flex;gap:6px;padding:14px 18px}.pe-dots i{width:9px;height:9px;border-radius:50%;background:var(--rose);animation:dot 1s infinite}.pe-dots i:nth-child(2){animation-delay:.15s}.pe-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.pe-hi{text-align:center;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pe-hi svg{width:92px;height:92px}.pe-hi h3{font-family:Fraunces,serif;font-size:26px;margin:0}
+.pe-sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pe-in{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.pe-row{display:flex;gap:8px;align-items:flex-end}
+.pe-row textarea{flex:1;min-height:52px;max-height:160px;resize:none;font-size:18px}
+.pe-row .ib{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);cursor:pointer}
+.pe-row .ib.send{background:var(--clay);color:var(--clay-ink);box-shadow:none}
+.pe-row .ib svg{width:24px;height:24px}
+.pe-row .mic{background:none;padding:0}.pe-row .mic button{width:52px;height:52px}.pe-row .mic button svg{width:24px;height:24px}.pe-row .mic p{display:none}
+.pe-row .mic.on button{background:var(--rose)}
+.pe-files{display:flex;gap:6px;flex-wrap:wrap}.pe-files span{background:var(--bg);border-radius:99px;padding:4px 6px 4px 12px;font-size:14px;font-weight:700;display:flex;gap:4px;align-items:center}
+.pe-files button{width:28px;height:28px;border-radius:50%}
+.polish{align-self:flex-start}
+.guide{display:grid;gap:18px;align-items:start;scroll-margin-top:90px}.guide figure{margin:0;max-width:300px;justify-self:center;width:100%}
+@media(min-width:760px){.guide{grid-template-columns:minmax(0,1fr) 260px}}
+/* notice board */
+.board{background:var(--gold-bg);border-radius:24px 24px 24px 8px;padding:16px 20px;margin:0 0 20px;display:flex;gap:12px;align-items:flex-start;font-weight:700}
+.board svg{width:28px;height:28px;color:var(--gold);flex:none}
+/* tour */
+.tour{position:fixed;inset:0;z-index:60;pointer-events:none}
+.tour .ring{position:fixed;border-radius:22px;box-shadow:0 0 0 4px var(--gold),0 0 0 9999px #24130cb0;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.tour.none .ring{box-shadow:0 0 0 9999px #24130cb0;width:0!important;height:0!important;left:50%!important;top:50%!important}
+.tcard{position:fixed;left:50%;transform:translateX(-50%);width:min(92vw,460px);background:var(--card);color:var(--ink);border-radius:26px;padding:20px 20px 16px;box-shadow:0 30px 60px -20px #000a;pointer-events:auto;display:flex;flex-direction:column;gap:10px;transition:top .35s,bottom .35s}
+.tcard h3{font-family:Fraunces,serif;font-size:24px;margin:0;display:flex;gap:8px;align-items:center}
+.tcard h3 svg{width:36px;height:36px}
+.tcard p{font-size:17px}
+.tcard .tnav{display:flex;gap:8px;align-items:center;margin-top:4px}
+.tcard .tnav .skip{margin-right:auto;color:var(--soft);font-weight:800;min-height:44px}
+.tdots{display:flex;gap:5px}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--clay);width:18px;border-radius:9px}
+.wz-steps{display:flex;gap:6px}.wz-steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.wz-steps i.on{background:var(--clay)}
+.wz-big{font-family:Fraunces,serif;font-size:28px;line-height:1.15;margin:0}
+.can{display:grid;gap:8px}.can li{list-style:none;background:var(--bg);border-radius:16px;padding:10px 14px;font-weight:700}
+.can{padding:0;margin:0}.can li small{display:block;color:var(--soft);font-weight:600;font-size:15px}
+@media(prefers-reduced-motion:reduce){.peony-fab svg,.pe-dots i{animation:none}.tour .ring,.tcard{transition:none}}
 </style>
+<style id="look"></style>
 </head>
 <body>
 <div id="app" aria-live="polite"><p style="padding:40px;text-align:center">Opening Blissful Littles…</p></div>
 <div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true"></aside>
 <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet" id="sheet-body"></div></dialog>
+<dialog id="pe" aria-labelledby="pe-title"><div class="pe-wrap"><div class="pe-h"><span id="pe-ico"></span><div><b id="pe-title">Peony</b><small>Ask anything, or tell me what to do</small></div><button class="btn sm ghost" id="pe-new" type="button">New chat</button><button class="close" id="pe-close" aria-label="Close">×</button></div>
+<div class="pe-thread" id="pe-thread" aria-live="polite"></div>
+<div class="pe-in"><div class="pe-files" id="pe-files"></div><div class="pe-row"><label class="ib" aria-label="Add photos or files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7"/></svg><input type="file" id="pe-file" multiple accept="image/*,application/pdf,text/plain,text/csv,.csv,.txt" hidden></label><textarea id="pe-text" rows="1" placeholder="Try: Lucas has arrived"></textarea><span id="pe-mic"></span><button class="ib send" id="pe-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></div></div></div></dialog>
+<div class="tour" id="tour" hidden><div class="ring"></div><div class="tcard" role="dialog" aria-modal="false" aria-labelledby="t-title"></div></div>
 <div id="toast" class="toast" hidden role="status"></div>
 
 <script>
@@ -390,7 +455,11 @@ function op(body,local){
  local&&local();render();
  return call('do',body).then(d=>{refresh();return d}).catch(e=>{toast(e.message);refresh();throw e});
 }
-const applyPalette=()=>document.documentElement.dataset.palette=S.settings?.palette||'terracotta';
+const LOOK=()=>S.settings?.look||{};
+const applyPalette=()=>{document.documentElement.dataset.palette=S.settings?.palette||'terracotta';const st=document.getElementById('look');if(st&&st.textContent!==(LOOK().css||''))st.textContent=LOOK().css||''};
+const tagline=()=>esc(LOOK().tagline||'little days, lovingly kept');
+const chipsOf=k=>LOOK().chips?.[k]?.length?LOOK().chips[k]:(KINDS[k].chips||[]);
+const boardCard=()=>LOOK().board?`<div class="board" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.7-4.1 3.9 1 5.5L12 15.5 7.1 18.1l1-5.5L4 8.7 9.6 8z"/></svg><p>${esc(LOOK().board)}</p></div>`:'';
 const staff=()=>S.role==='staff';
 const byId=(col,id)=>S[col].find(x=>x.id===id);
 function putLocal(col,item){const a=S[col],i=a.findIndex(x=>x.id===item.id);i>=0?a[i]=item:a.push(item)}
@@ -504,12 +573,12 @@ function startMic(tid){
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800)}
 const sheet=$('#sheet');
 function openSheet(title,body,mount){
- $('#sheet-body').innerHTML=`<div class="sheet-h"><h2 id="sheet-title">${title}</h2><button class="close" data-close aria-label="Close">×</button></div>${body}`;
+ $("#sheet-body").onclick=null;$("#sheet-body").innerHTML=`<div class="sheet-h"><h2 id="sheet-title">${title}</h2><button class="close" data-close aria-label="Close">×</button></div>${body}`;
  if(!sheet.open)sheet.showModal();
  mount&&mount($('#sheet-body'));
  paintAlerts();
 }
-function closeSheet(){stopMic();sheet.open&&sheet.close()}
+function closeSheet(){stopMic();sheet.open&&sheet.close();$('#sheet-body').onclick=null}
 sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-close]'))closeSheet()});
 sheet.addEventListener('close',stopMic);
 const busy=(btn,on,label)=>{if(!btn)return;btn.disabled=on;if(on){btn.dataset.l=btn.innerHTML;btn.textContent=label||'One moment…'}else if(btn.dataset.l)btn.innerHTML=btn.dataset.l};
@@ -540,13 +609,13 @@ function vToday(){
  const ks=kids(),here=ks.filter(k=>status(k.id).k==='in').length;
  const rs=remsFor().filter(r=>r.date===today());
  const unread=S.msgs.filter(m=>m.from==='parent'&&!m.read).length;
- const hero=`<section class="hero"><div class="wrap"><div><h1>${hello()}, ${T()}.</h1><p>${esc(fmtD(today()))}. Tap a little one to check them in or paint a picture of their day.</p><p class="hand" style="margin-top:8px;font-size:28px">little days, lovingly kept</p><div class="stats"><div class="stat"><b>${here}</b>here now</div><div class="stat"><b>${ks.length-here}</b>not here</div><button class="stat" data-tab="msgs" style="color:inherit;text-align:left"><b>${unread}</b>new notes</button></div></div><div class="art">${ART()}</div></div></section><div class="mud" aria-hidden="true"></div>`;
+ const hero=`<section class="hero"><div class="wrap"><div><h1>${hello()}, ${T()}.</h1><p>${esc(fmtD(today()))}. Tap a little one to check them in or paint a picture of their day.</p><p class="hand" style="margin-top:8px;font-size:28px">${tagline()}</p><div class="stats"><div class="stat"><b>${here}</b>here now</div><div class="stat"><b>${ks.length-here}</b>not here</div><button class="stat" data-tab="msgs" style="color:inherit;text-align:left"><b>${unread}</b>new notes</button></div></div><div class="art">${ART()}</div></div></section><div class="mud" aria-hidden="true"></div>`;
  let body;
  if(!ks.length)body=emptyArt('Your littles will live here','Add each child once, link them to a family, then send that family their invitation. After that, every day is a tap to check in and a tap to share.',`<div class="row" style="justify-content:center"><button class="btn clay" data-addkid>${I('plus')} Add a child</button><button class="btn ghost" data-tab="fams">Add a family</button></div>`);
  else body=`${rs.length?`<div class="ribbon">${I('bell')}<div><b>Today:</b> ${rs.map(r=>esc(r.title)).join(' · ')}</div></div>`:''}
  <div class="sec-h"><h2>The littles</h2><button class="btn ghost" data-all>${I('note')} Write for everyone here</button></div>
  <div class="grid">${ks.map(k=>{const s=status(k.id),last=dayLog(k.id,today()).filter(x=>x.kind!=='in'&&x.kind!=='out').slice(-1)[0];return `<article class="card kid"><button class="kid-top" data-kid="${esc(k.id)}" style="text-align:left">${avatar(k)}<div><div class="nm">${esc(k.first)} ${esc(k.last||'')}</div><span class="pill ${s.k}">${esc(s.t)}</span></div></button>${k.allergies?`<p class="tag late" style="align-self:flex-start">Allergy: ${esc(k.allergies)}</p>`:''}${last?`<p class="muted">Last: ${esc(KINDS[last.kind]?.label||'')}${last.text?' – '+esc(last.text):''} · ${fmtT(last.at)}</p>`:''}<div class="row">${s.k==='in'?`<button class="btn big rose" data-io="out|${esc(k.id)}">${I('out')} Check out</button>`:`<button class="btn big sage" data-io="in|${esc(k.id)}">${I('in')} Check in</button>`}<button class="btn big clay" data-log="${esc(k.id)}">${I('plus')} Add to day</button></div></article>`}).join('')}</div>`;
- return hero+`<main><div class="wrap"><div class="card li" data-alerts="nag" hidden style="margin-bottom:22px"></div>${body}</div></main>`;
+ return hero+`<main><div class="wrap"><div class="card li" data-alerts="nag" hidden style="margin-bottom:22px"></div>${boardCard()}${body}</div></main>`;
 }
 function vKids(){
  const ks=kids();
@@ -590,8 +659,9 @@ function vMsgs(){
 /* ───────── family portal ───────── */
 const QUICK=[['🚗','I’m on my way'],['⏰','I’m running late',1],['🌙','We’re staying home today'],['🤒','Not feeling well, staying home'],['👵','Someone else is picking up today'],['🎒','Picking up early today'],['🍼','Please call me when you can'],['💛','Thank you, '+'@T']];
 let lateOpen=false;
+const quickList=()=>[...QUICK.slice(0,-1),...(LOOK().quick||[]).map(t=>['💬',t]),QUICK[QUICK.length-1]];
 function quickBlock(fid){
- const q=QUICK.map(([e,t,late],i)=>`<button type="button" data-quick="${i}" ${late?`aria-expanded="${lateOpen}" class="${lateOpen?'hot':''}"`:''}><span class="e" aria-hidden="true">${e}</span><span>${esc(t.replace('@T',S.settings.teacher||'Nikki'))}</span></button>${late&&lateOpen?`<div class="mins" role="group" aria-label="How late"><p>Be there in…</p>${[10,20,30].map(n=>`<button type="button" data-late="${n}">${n} min</button>`).join('')}</div>`:''}`).join('');
+ const q=quickList().map(([e,t,late],i)=>`<button type="button" data-quick="${i}" ${late?`aria-expanded="${lateOpen}" class="${lateOpen?'hot':''}"`:''}><span class="e" aria-hidden="true">${e}</span><span>${esc(t.replace('@T',S.settings.teacher||'Nikki'))}</span></button>${late&&lateOpen?`<div class="mins" role="group" aria-label="How late"><p>Be there in…</p>${[10,20,30].map(n=>`<button type="button" data-late="${n}">${n} min</button>`).join('')}</div>`:''}`).join('');
  return `<div class="quick" data-fam="${esc(fid||'')}">${q}<button type="button" class="wide" data-custom><span class="e" aria-hidden="true">✏️</span><span>Write my own note</span></button></div>`;
 }
 function sendQuick(text){
@@ -605,7 +675,7 @@ function vHome(){
  const ks=kidsOf(f.id),d=ui.day,isToday=d===today(),b=billState(f),names=ks.map(k=>esc(k.first));
  const hero=`<section class="hero"><div class="wrap"><div><h1>${hello()}${f.parents?', '+esc(f.parents):''}.</h1><p>Here is how ${andList(names)||'your little one'} ${isToday?(ks.length>1?'are':'is')+' doing today':'did on '+esc(fmtD(d))}.</p><p class="hand" style="margin-top:8px;font-size:28px">with love, ${T()}</p><div class="stats">${ks.map(k=>`<div class="stat">${esc(k.first)}<br><span style="font-weight:800">${esc(status(k.id).t)}</span></div>`).join('')}</div></div><div class="art">${ART()}</div></div></section><div class="mud" aria-hidden="true"></div>`;
  const rs=remsFor(f.id).slice(0,3),pics=photosFor(ks.map(k=>k.id)).slice(0,12);
-return hero+`<main><div class="wrap"><div class="card li" data-alerts="nag" hidden style="margin-bottom:22px"></div>
+return hero+`<main><div class="wrap"><div class="card li" data-alerts="nag" hidden style="margin-bottom:22px"></div>${boardCard()}
  <section class="card" style="margin-bottom:22px"><h2 style="font-size:22px;margin-bottom:12px">Send ${T()} a quick note</h2>${quickBlock(f.id)}</section>
  ${rs.length?`<div class="ribbon">${I('bell')}<div><b>Coming up:</b> ${rs.map(r=>esc(r.title)+(r.date?' ('+esc(fmtShort(r.date))+')':'')).join(' · ')}</div></div>`:''}
  <div class="sec-h"><h2>${isToday?'Today':esc(fmtD(d))}</h2><div class="daynav"><button data-day="-1" aria-label="Day before">‹</button><button data-day="0" class="btn sm ghost" style="width:auto;border-radius:12px">Today</button><button data-day="1" aria-label="Next day" ${isToday?'disabled style="opacity:.3"':''}>›</button></div></div>
@@ -690,11 +760,11 @@ let screen='loading';
 function render(){
  const app=$('#app');
  if(screen!=='app')return;
- const tabs=TABS[S.role];if(!tabs.some(t=>t[0]===ui.tab))ui.tab=tabs[0][0];
+ const tabs=TABS[S.role];if(!tabs.some(t=>t[0]===ui.tab)&&ui.tab!=='guide')ui.tab=tabs[0][0];
  const draft=$('#msg-text')?.value,y=scrollY;
- const view={today:vToday,kids:vKids,fams:vFams,rems:vRems,cal:vCal,msgs:vMsgs,home:vHome,fpay:vFamPay}[ui.tab]();
+ const view={today:vToday,kids:vKids,fams:vFams,rems:vRems,cal:vCal,msgs:vMsgs,home:vHome,fpay:vFamPay,guide:vGuide}[ui.tab]();
  const name=staff()?T():esc(S.families[0]?.name||'');
- app.innerHTML=`<header class="top"><div class="wrap"><button class="menu-btn" data-menu aria-label="Open menu" aria-expanded="${menuOpen}" aria-controls="drawer"><span class="rb">${MINI}</span><span>${esc(S.settings.daycare)}</span></button><div class="who"><span>${name}</span>${staff()?`<button data-studio aria-label="Studio settings">${I('brush')}</button>`:`<button data-help>Help</button>`}</div></div></header>${view}
+ app.innerHTML=`<header class="top"><div class="wrap"><button class="menu-btn" data-menu aria-label="Open menu" aria-expanded="${menuOpen}" aria-controls="drawer"><span class="rb">${MINI}</span><span>${esc(S.settings.daycare)}</span></button><div class="who"><span>${name}</span>${staff()?`<button data-studio aria-label="Studio settings">${I('brush')}</button>`:`<button data-help>Help</button>`}</div></div></header>${view}${staff()?`<div aria-hidden="true" style="height:84px"></div><button class="peony-fab" data-peony aria-label="Ask Peony">${PEONY_SVG}<span>Peony</span></button>`:''}
 `;
  renderDrawer(tabs);
  if(draft&&$('#msg-text'))$('#msg-text').value=draft;
@@ -702,6 +772,7 @@ function render(){
  const th=$('#thread');if(th)th.scrollTop=th.scrollHeight;
  if(ui.tab==='msgs'){const id=staff()?ui.thread:S.families[0]?.id,other=staff()?'parent':'staff';if(id&&S.msgs.some(m=>m.familyId===id&&m.from===other&&!m.read)){S.msgs.forEach(m=>{if(m.familyId===id&&m.from===other)m.read=true});call('do',{op:'read',familyId:id}).catch(()=>{})}}
 paintAlerts();
+ if(tourI>=0){const s=TOURS[S.role][tourI];requestAnimationFrame(()=>placeTour(s?.sel?document.querySelector(s.sel):null))}
  const who=$('.who button');if(who&&staff())who.style.cssText='width:40px;padding:0;display:grid;place-items:center';
 }
 
@@ -796,7 +867,7 @@ function renderDrawer(tabs){
  drawer.innerHTML=`<div class="drawer-top"><div class="arch">${MINI}</div><b>${esc(S.settings.daycare)}</b><p class="hand" style="font-size:26px;margin-top:4px">${staff()?'hello, '+T():'with love, '+T()}</p></div><div class="mud" aria-hidden="true"></div>
  ${staff()?`<aside class="love" aria-label="A note for you">${HEART}<small>A little note for today</small><p>${esc(loveNote())}</p><div class="sig">with all my love, your husband ♡</div></aside>`:''}
  <nav aria-label="Sections">${tabs.map(([id,l,ic])=>`<button data-tab="${id}" ${ui.tab===id?'aria-current="page"':''}>${I(ic)}<span>${l||'Notes with '+T()}</span>${count(id)}</button>`).join('')}</nav>
- <div class="drawer-foot"><h4>Settings</h4>${staff()?`<button data-studio>${I('brush')} Colors, names & password</button>`:''}<button data-help>${I('bell')} Phone alerts & home screen</button><button data-signout>${I('out')} Sign out</button></div>`;
+ <div class="drawer-foot"><h4>Help & settings</h4>${staff()?`<button data-peony>${PEONY_ICO(26)} Ask Peony</button>`:''}<button data-guide>${I('note')} How to use the app</button><button data-tour>${I('sun')} Show me around</button>${staff()?`<button data-studio>${I('brush')} Colors, names & password</button>`:''}<button data-help>${I('bell')} Phone alerts & home screen</button><button data-signout>${I('out')} Sign out</button></div>`;
 }
 function setMenu(on){
  menuOpen=on;drawer.classList.toggle('on',on);scrim.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);
@@ -822,12 +893,12 @@ function sheetLog(kidIds,preKind){
  const kinds=staff()?['meal','nap','potty','play','mood','photo','med','note']:['note','meal','nap','med'];
  let kind=preKind||kinds[0],photoBlob=null;
  const title=many?`For everyone here (${kidIds.length})`:`${esc(k.first)}'s day`;
- const chips=()=>(KINDS[kind].chips||[]).map(c=>`<button type="button" class="chip" data-chip>${esc(c)}</button>`).join('');
+ const chips=()=>chipsOf(kind).map(c=>`<button type="button" class="chip" data-chip>${esc(c)}</button>`).join('');
  openSheet(title,`<p class="muted">Pick what happened, tap a quick choice or talk, then save.</p>
  <div class="choices" role="group" aria-label="What happened">${kinds.map(x=>`<button type="button" class="choice" data-kind="${x}" aria-pressed="${x===kind}"><span style="${toneCss(KINDS[x].tone)};border-radius:50%;padding:8px;display:grid">${I(KINDS[x].icon)}</span>${KINDS[x].label}</button>`).join('')}</div>
  ${staff()?`<label class="upl" id="upl" ${kind==='photo'?'':'hidden'}>${I('photo')}<span id="upl-t">Take or choose a photo</span><input id="log-photo" type="file" accept="image/*"></label><img id="upl-prev" class="upl-prev" hidden alt="Chosen photo">`:''}
  <div class="chips" id="chips">${chips()}</div>
- <label class="f" for="log-text">${kind==='photo'?'Caption':'Details'} (optional)</label><textarea id="log-text" placeholder="Example: Ate all her pasta and asked for more peas."></textarea>${micBlock('log-text')}
+ <label class="f" for="log-text">${kind==='photo'?'Caption':'Details'} (optional)</label><textarea id="log-text" placeholder="Example: Ate all her pasta and asked for more peas."></textarea>${S.peony==='ready'?`<button type="button" class="btn sm ghost polish" id="log-polish">${PEONY_ICO(22)} Finish it with Peony</button>`:''}${micBlock('log-text')}
  ${!many&&staff()?`<label class="f">Time<input id="log-time" type="time" value="${pad(new Date().getHours())}:${pad(new Date().getMinutes())}"></label>`:''}
  <p class="err" id="log-err"></p>
  <button class="btn clay" id="log-save">Save to ${many?'everyone\'s':esc(k.first)+'\'s'} day</button>`,el=>{
@@ -835,6 +906,7 @@ function sheetLog(kidIds,preKind){
   el.querySelector('.choices').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');b&&setKind(b)});
   el.querySelector('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const ta=el.querySelector('#log-text');ta.value=ta.value?ta.value.replace(/[. ]*$/,'. ')+b.textContent:b.textContent});
   el.querySelector('#log-photo')?.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{photoBlob=await shrink(f);const p=el.querySelector('#upl-prev');p.src=URL.createObjectURL(photoBlob);p.hidden=false;el.querySelector('#upl-t').textContent='Change photo'}catch(x){el.querySelector('#log-err').textContent=x.message}});
+  el.querySelector('#log-polish')?.addEventListener('click',async e=>{const b=e.currentTarget,ta=el.querySelector('#log-text');busy(b,true,'Peony is writing…');try{const d=await call('peony',{mode:'polish',kind,kids:kidIds,text:ta.value});if(d.failed)throw new Error(d.reply);if(d.text)ta.value=d.text}catch(x){toast(x.message==='not_connected'?'Peony is not connected yet':x.message)}busy(b,false)});
   el.querySelector('#log-save').addEventListener('click',async e=>{
    const btn=e.currentTarget,text=el.querySelector('#log-text').value.trim(),tv=el.querySelector('#log-time')?.value;
    let at=Date.now();if(tv){const[h,m]=tv.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);at=d.getTime()}
@@ -988,7 +1060,9 @@ function sheetStudio(){
  <div class="two"><label class="f">Current<input id="pw-cur" type="password" autocomplete="current-password"></label><label class="f">New<input id="pw-new" type="password" autocomplete="new-password"></label></div>
  <p class="err" id="pw-err"></p>
  <div class="row"><button class="btn big ghost" id="pw-save">Change password</button><button class="btn big rose" id="st-out">Sign out</button></div>
- <p class="note">Changing your password signs you out on every other device.</p>`,el=>{
+ <p class="note">Changing your password signs you out on every other device.</p>${secondLogin()}${LOOK().css?'<h3>Custom look</h3><p class="muted">Peony restyled the app. Want the original back?</p><button class="btn big ghost" id="st-unlook">Go back to the original look</button>':''}`,el=>{
+  mountSecondLogin(el);
+  el.querySelector('#st-unlook')?.addEventListener('click',async()=>{try{const d=await call('do',{op:'settings',look:{css:''}});S.settings=d.settings;applyPalette();closeSheet();toast('Original look is back')}catch(x){toast(x.message)}});
   el.querySelector('.swatches').addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(!b)return;pal=b.dataset.pal;document.documentElement.dataset.palette=pal;el.querySelectorAll('[data-pal]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   el.querySelector('#st-save').addEventListener('click',async()=>{try{const d=await call('do',{op:'settings',palette:pal,teacher:el.querySelector('#st-name').value.trim(),daycare:el.querySelector('#st-day').value.trim()});S.settings=d.settings;applyPalette();render();closeSheet();toast('Saved')}catch(e){toast(e.message)}});
   el.querySelector('#pw-save').addEventListener('click',async()=>{try{const d=await call('do',{op:'password',current:el.querySelector('#pw-cur').value,next:el.querySelector('#pw-new').value});if(d.error)throw new Error(d.error);setToken(d.token);closeSheet();toast('Password changed')}catch(e){el.querySelector('#pw-err').textContent=e.message}});
@@ -1000,9 +1074,207 @@ function sheetHelp(){
  openSheet('Keep it one tap away',`<div class="card li" data-alerts="full" hidden style="background:var(--bg);box-shadow:none"></div><p><b>iPhone:</b> in Safari, tap the Share button, then “Add to Home Screen”.</p><p><b>Android:</b> in Chrome, tap ⋮, then “Install app” or “Add to Home screen”.</p><p class="muted">Questions about your child? Send ${T()} a note from the ${T()} tab.</p>`);
 }
 
+/* ───────── Peony ───────── */
+const PEONY_SVG=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44 54c5-2 10 0 12 4-5 1-10 0-12-4zM40 50c-3 4-3 8 0 10" fill="#8aa06f" stroke="#6f8257" stroke-width="1"/><g fill="#f7b7c7"><ellipse cx="32" cy="17" rx="13" ry="10"/><ellipse cx="16" cy="30" rx="11" ry="12"/><ellipse cx="48" cy="30" rx="11" ry="12"/><ellipse cx="21" cy="45" rx="12" ry="9"/><ellipse cx="43" cy="45" rx="12" ry="9"/></g><g fill="#f08fab"><ellipse cx="32" cy="25" rx="10" ry="8"/><ellipse cx="24" cy="35" rx="9" ry="8"/><ellipse cx="40" cy="35" rx="9" ry="8"/><ellipse cx="32" cy="42" rx="10" ry="7"/></g><circle cx="32" cy="33" r="7.5" fill="#dc6488"/><path d="M27.5 31c2.5-3 6.5-3 9 0M29 35.5c2 1.8 4 1.8 6 0" stroke="#fde0e8" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+const PEONY_ICO=n=>PEONY_SVG.replace('<svg ',`<svg width="${n}" height="${n}" `);
+const PE={log:[],files:[],busy:false};
+const pe=$('#pe');
+$('#pe-ico').innerHTML=PEONY_SVG;
+$('#pe-mic').innerHTML=SR?`<div class="mic" id="mic-pe-text"><button type="button" data-mic="pe-text" aria-label="Tap to talk">${I('mic')}</button><p hidden>Tap and talk</p></div>`:'';
+const PE_SUG=['Lucas has arrived','We did arts and crafts','Who is coming tomorrow?','Add a reminder: picture day next Friday at 10','Make the app a soft blush pink','Put a notice up: closed Monday for the holiday'];
+function openPeony(prefill){
+ paintPe();if(!pe.open)pe.showModal();
+ const ta=$('#pe-text');if(prefill)ta.value=prefill;setTimeout(()=>ta.focus(),60);
+}
+function paintPe(){
+ const th=$('#pe-thread'),ready=S.peony==='ready';
+ const card=(d,mi,i)=>{
+  if(d.kind==='draft')return `<div class="pc"><span>Note for ${esc(d.label)}</span>${d.sent?'<em>Sent ✓</em>':`<textarea id="pd-${mi}-${i}" aria-label="Note for ${esc(d.label)}">${esc(d.text)}</textarea><button class="go" data-psend="${mi}|${i}">Send it</button>`}</div>`;
+  if(d.kind==='link')return `<div class="pc"><span>${esc(d.label)}</span><div class="linkbox" style="width:100%">${esc(d.link)}</div><button data-pcopy="${esc(d.link)}">Copy link</button></div>`;
+  return `<div class="pc">${d.photo?`<img src="${photoUrl(d.photo)}" alt="">`:''}<span>${esc(d.label)}</span>${d.undo?(d.undone?'<em>Undone</em>':`<button data-pundo="${mi}|${i}">Undo</button>`):''}</div>`;
+ };
+ th.innerHTML=PE.log.length?PE.log.map((m,mi)=>m.role==='user'?`<div class="pm me"><p>${esc(m.text)}</p>${m.files?.length?`<small>📎 ${esc(m.files.join(', '))}</small>`:''}</div>`:`<div class="pm pe">${PEONY_SVG}<div><p>${esc(m.text)}</p>${(m.done||[]).map((d,i)=>card(d,mi,i)).join('')}</div></div>`).join('')+(PE.busy?`<div class="pm pe">${PEONY_SVG}<div class="pe-dots" aria-label="Peony is thinking"><i></i><i></i><i></i></div></div>`:'')
+ :`<div class="pe-hi">${PEONY_SVG}<h3>Hi ${T()}, I'm Peony.</h3><p class="muted" style="max-width:44ch">${ready?'Tell me what happened and I\'ll write it down. Ask me anything about the littles, families, payments or the calendar. I can add or change anything in the app, even how it looks. Every change has an Undo.':'I\'m almost ready. I can start helping as soon as I\'m connected in the settings.'}</p>${ready?`<div class="pe-sug">${PE_SUG.map(x=>`<button type="button" class="chip" data-psug>${esc(x)}</button>`).join('')}</div>`:''}</div>`;
+ th.scrollTop=th.scrollHeight;
+ $('#pe-files').innerHTML=PE.files.map((f,i)=>`<span>📎 ${esc(f.name)}<button type="button" data-pfx="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('');
+ $('#pe-send').disabled=PE.busy||!ready;
+}
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+$('#pe-file').addEventListener('change',async e=>{
+ for(const f of [...e.target.files]){
+  if(PE.files.length>=4){toast('Up to 4 at a time');break}
+  try{
+   if(f.type.startsWith('image/')){const j=await shrink(f);PE.files.push({name:f.name||'photo.jpg',type:'image/jpeg',data:await b64(j)})}
+   else{if(f.size>3e6){toast(f.name+' is too large');continue}PE.files.push({name:f.name,type:f.type||'text/plain',data:await b64(f)})}
+  }catch(x){toast(x.message)}
+ }
+ e.target.value='';paintPe();
+});
+async function sendPe(){
+ const ta=$('#pe-text'),text=ta.value.trim();
+ if(PE.busy||(!text&&!PE.files.length))return;
+ stopMic();
+ const files=PE.files;PE.files=[];ta.value='';
+ const history=PE.log.slice(-16).map(m=>({role:m.role==='user'?'user':'assistant',text:m.text+(m.done?.length?'\n[Done: '+m.done.map(d=>d.label).join('; ')+']':'')}));
+ PE.log.push({role:'user',text:text||'(sent '+files.length+' file'+(files.length>1?'s':'')+')',files:files.map(f=>f.name)});
+ PE.busy=true;paintPe();
+ const n=new Date();
+ try{
+  const d=await call('peony',{text,files,history,today:today(),time:pad(n.getHours())+':'+pad(n.getMinutes()),tz:n.getTimezoneOffset()});
+  PE.log.push({role:'peony',text:d.reply||'Done.',done:d.done||[]});
+  if(d.done?.length)refresh();
+ }catch(x){PE.log.push({role:'peony',text:x.message==='not_connected'?'I\'m not connected yet. As soon as I am, I can help.':x.message,done:[]})}
+ PE.busy=false;paintPe();
+}
+$('#pe-send').addEventListener('click',sendPe);
+$('#pe-text').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();sendPe()}});
+$('#pe-text').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'});
+$('#pe-close').addEventListener('click',()=>{stopMic();pe.close()});
+$('#pe-new').addEventListener('click',()=>{PE.log=[];PE.files=[];paintPe()});
+pe.addEventListener('close',stopMic);
+pe.addEventListener('click',async e=>{
+ if(e.target===pe){stopMic();return pe.close()}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.psug!==undefined){$('#pe-text').value=b.textContent;return sendPe()}
+ if(d.pfx!==undefined){PE.files.splice(+d.pfx,1);return paintPe()}
+ if(d.pcopy)return navigator.clipboard.writeText(d.pcopy).then(()=>toast('Copied'),()=>toast('Press and hold to copy'));
+ if(d.pundo){const[mi,i]=d.pundo.split('|').map(Number),it=PE.log[mi].done[i];busy(b,true,'Undoing…');try{await call('do',it.undo);it.undone=true;refresh();toast('Undone')}catch(x){toast(x.message)}return paintPe()}
+ if(d.psend){const[mi,i]=d.psend.split('|').map(Number),it=PE.log[mi].done[i],v=$(`#pd-${mi}-${i}`).value.trim();if(!v)return;busy(b,true,'Sending…');try{await op({op:'msg',familyId:it.familyId,text:v});it.sent=true;it.text=v;toast('Note sent')}catch{}return paintPe()}
+});
+
+/* ───────── first-time welcome ───────── */
+const SEEN=k=>{try{return localStorage.getItem('bl:'+k)}catch{return 1}};
+const SEE=k=>{try{localStorage.setItem('bl:'+k,'1')}catch{}};
+function wizard(step){
+ const N=5,dots=`<div class="wz-steps" aria-hidden="true">${[...Array(N)].map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+ const nav=(next,label='Next')=>`<div class="row"><button class="btn big clay" data-wz="${next}">${label}</button>${step?`<button class="btn big ghost" data-wz="${step-1}">Back</button>`:''}</div>`;
+ const st=S.settings;let pal=st.palette||'terracotta';
+ const body=[
+  ()=>`${dots}<div style="text-align:center">${PEONY_ICO(96)}</div><p class="wz-big">Welcome to your studio, ${T()}.</p><p>This is where your littles' days live: who's here, naps and meals, photos, the calendar, families, tuition and notes. Families get their own private page and a buzz on their phone.</p><p class="muted">Five quick steps and you're ready. You can change anything later.</p>${nav(1,'Let\'s begin')}`,
+  ()=>`${dots}<p class="wz-big">Your names</p><div class="two"><label class="f">Teacher name<input id="wz-t" value="${esc(st.teacher)}"></label><label class="f">Daycare name<input id="wz-d" value="${esc(st.daycare)}"></label></div><p class="muted">Families see these on their page and in every note.</p>${nav(2)}`,
+  ()=>`${dots}<p class="wz-big">Pick your colors</p><div class="swatches" role="group" aria-label="Colors">${Object.entries(PALETTES).map(([k,[l,c]])=>`<button type="button" class="sw" data-pal="${k}" aria-pressed="${k===pal}"><i style="background:${c}"></i>${l}</button>`).join('')}</div><p class="muted">Want something else entirely? Later, just tell Peony, for example “make it soft blush pink with bigger letters”.</p>${nav(3)}`,
+  ()=>`${dots}<p class="wz-big">Phone alerts</p><p>Get a buzz when a family sends a note or schedules a payment.</p><div class="card li" data-alerts="full" hidden style="background:var(--bg);box-shadow:none"></div><p class="muted">On iPhone, first add the app to your home screen (Share → Add to Home Screen), then turn alerts on from there.</p>${nav(4)}`,
+  ()=>`${dots}<div style="text-align:center">${PEONY_ICO(110)}</div><p class="wz-big">Meet Peony</p><p>Peony is your helper. She can do <b>everything</b> in this app. Just say it or type it, and add photos or files like you would in a text.</p>
+   <ul class="can"><li>“Lucas has arrived”<small>checks Lucas in and tells his family</small></li><li>“We did arts and crafts”<small>adds it to every child who is here</small></li><li>“Add the Rivera family, they come Mondays and Wednesdays, $250 a month”<small>sets up the family and their days</small></li><li>“Make it look softer and pinker” · “Bigger letters please”<small>changes how the app looks</small></li><li>“Put a notice up: closed Friday”<small>adds a notice families see</small></li><li>“Who hasn't paid this month?”<small>answers any question</small></li></ul>
+   <p class="muted">Every change she makes has an Undo. Find her in the pink flower button, bottom right.</p>
+   <div class="row"><button class="btn big clay" data-wzdone="tour">Show me around</button><button class="btn big ghost" data-wzdone="">I'll explore</button></div>`,
+ ];
+ openSheet('Getting started',body[step](),el=>{
+  el.querySelector('.swatches')?.addEventListener('click',e=>{const b=e.target.closest('[data-pal]');if(!b)return;pal=b.dataset.pal;document.documentElement.dataset.palette=pal;el.querySelectorAll('[data-pal]').forEach(x=>x.setAttribute('aria-pressed',x===b));call('do',{op:'settings',palette:pal}).then(d=>{S.settings=d.settings;applyPalette();render()}).catch(x=>toast(x.message))});
+  el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.wz!==undefined){
+    if(step===1){const t=el.querySelector('#wz-t').value.trim(),dc=el.querySelector('#wz-d').value.trim();if(t!==st.teacher||dc!==st.daycare){try{const d=await call('do',{op:'settings',teacher:t,daycare:dc});S.settings=d.settings;render()}catch(x){return toast(x.message)}}}
+    return wizard(+b.dataset.wz);
+   }
+   if(b.dataset.wzdone!==undefined){SEE('welcomed');closeSheet();if(b.dataset.wzdone)startTour()}
+  };
+ });
+}
+
+/* ───────── guided tour ───────── */
+const TOURS={
+ staff:[
+  {sel:'[data-menu]',t:'Your rainbow menu',x:'Tap the rainbow any time to move around: Today, Calendar, Children, Families, Reminders and Notes. Help and settings live at the bottom.'},
+  {menu:1,sel:'#drawer .love',t:'A little note for you',x:'Every time you open the menu there is a love note waiting. A new one every day.'},
+  {tab:'today',sel:'.hero .stats',t:'Today',x:'Who is here, who isn\'t, and new notes at a glance. Tap Check in on a child, or Add to day for meals, naps, potty, play, mood, photos and health notes. Families get a buzz.'},
+  {tab:'cal',sel:'.cal',t:'Calendar',x:'Birthdays, reminders, tuition days and how many littles are coming each day. Tap a day to see it or add a reminder.'},
+  {tab:'kids',sel:'[data-addkid]',t:'Children',x:'Each little one has their own page with their day, photos, allergies and who may pick up. Add a child here.'},
+  {tab:'fams',sel:'[data-addfam]',t:'Families & tuition',x:'Add a family, tap the days they come, set tuition, then text them their private invitation. Mark payments here when they pay.'},
+  {tab:'rems',sel:'[data-addrem]',t:'Reminders',x:'Picture day, closures, “bring a sun hat”. Post it to everyone or one family and it buzzes their phone.'},
+  {tab:'msgs',sel:'#app main',t:'Notes',x:'Private notes with each family. Parents can send quick ones like “I\'m running late, be there in 10 minutes”.'},
+  {tab:'today',sel:'.peony-fab',t:'Peony can do everything',x:'Tap the flower and just say it: “Lucas has arrived”, “we did arts and crafts”, “add a family”, “who owes this month?”, “make it pinker”, “add a notice board”. She sees photos and files too, and every change has an Undo.',ico:1},
+  {sel:'',t:'You\'re all set ♡',x:'Need a reminder? The rainbow menu has “How to use the app” with pictures, and “Show me around” to see this again.'},
+ ],
+ parent:[
+  {sel:'[data-menu]',t:'Your menu',x:'Tap the rainbow to move around: your child\'s day, the calendar, payments, reminders and notes.'},
+  {tab:'home',sel:'.quick',t:'Quick notes',x:'One tap to tell '+(S.settings.teacher||'Nikki')+' you\'re on your way, running late, or staying home. Or write your own.'},
+  {tab:'home',sel:'.sec-h',t:'Their day',x:'Check-ins, meals, naps, photos and notes show up here as they happen. Use the arrows to look at other days.'},
+  {tab:'cal',sel:'.cal',t:'Calendar',x:'The days your child comes, birthdays, reminders and tuition days.'},
+  {tab:'fpay',sel:'[data-schedule]',t:'Tuition',x:'See what\'s due and schedule a payment in a couple of taps.'},
+  {sel:'',t:'That\'s it ♡',x:'Turn on phone alerts from the menu so you never miss a moment. You can replay this tour from the menu any time.'},
+ ]};
+let tourI=-1;
+const tourEl=$('#tour'),tcard=tourEl.querySelector('.tcard'),ring=tourEl.querySelector('.ring');
+function startTour(){closeSheet();if(pe.open)pe.close();tourI=0;tourEl.hidden=false;showTour()}
+function endTour(){tourI=-1;tourEl.hidden=true;if(menuOpen)setMenu(false);SEE(staff()?'toured':'toured-p');ui.tab=TABS[S.role][0][0];render();scrollTo(0,0)}
+function showTour(){
+ const T_=TOURS[S.role],s=T_[tourI];if(!s)return endTour();
+ if(s.tab&&ui.tab!==s.tab){ui.tab=s.tab;render()}
+ if(s.menu&&!menuOpen)setMenu(true);if(!s.menu&&menuOpen)setMenu(false);
+ tcard.innerHTML=`<h3 id="t-title">${s.ico?PEONY_SVG:''}${esc(s.t)}</h3><p>${esc(s.x)}</p><div class="tnav"><button class="skip" data-tskip>${tourI===T_.length-1?'':'Skip'}</button><div class="tdots" aria-hidden="true">${T_.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('')}</div>${tourI?'<button class="btn sm ghost" data-tback>Back</button>':''}<button class="btn sm clay" data-tnext>${tourI===T_.length-1?'Done':'Next'}</button></div>`;
+ const el=s.sel?document.querySelector(s.sel):null;
+ if(el&&!s.menu)el.scrollIntoView({block:'center',behavior:'instant'});
+ setTimeout(()=>placeTour(el),s.menu?320:60);
+ tcard.querySelector('[data-tnext]').focus({preventScroll:true});
+}
+function placeTour(el){
+ if(tourI<0)return;
+ const r=el?.getBoundingClientRect();
+ if(!r||!r.width){tourEl.classList.add('none');tcard.style.top='50%';tcard.style.bottom='';tcard.style.transform='translate(-50%,-50%)';return}
+ tourEl.classList.remove('none');tcard.style.transform='translateX(-50%)';
+ const p=8;Object.assign(ring.style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});
+ if(r.top+r.height/2>innerHeight/2){tcard.style.top='';tcard.style.bottom=Math.max(16,innerHeight-r.top+20)+'px'}else{tcard.style.bottom='';tcard.style.top=Math.min(innerHeight-260,r.bottom+20)+'px'}
+}
+tcard.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tskip!==undefined)return endTour();if(b.dataset.tback!==undefined){tourI--;return showTour()}if(b.dataset.tnext!==undefined){tourI++;showTour()}});
+addEventListener('resize',()=>{if(tourI>=0)showTour()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&tourI>=0)endTour()});
+
+/* ───────── instructions with pictures ───────── */
+const GUIDE={
+ staff:[
+  {id:'start',t:'Getting started',img:'today',steps:['Open the app from your home screen (Safari: Share → Add to Home Screen).','Sign in with your password. You stay signed in on that phone.','Today shows every child. The numbers at the top are who\'s here, who isn\'t, and new notes from families.']},
+  {id:'menu',t:'The rainbow menu',img:'menu',steps:['Tap the rainbow at the top left.','Pick a section: Today, Calendar, Children, Families, Reminders or Notes.','At the bottom: Ask Peony, these instructions, the tour, your colors and password, phone alerts, and sign out.','There is a new love note waiting every day.']},
+  {id:'day',t:'Check in and record the day',img:'daysheet',steps:['On Today, tap Check in when a child arrives. Their family gets a buzz.','Tap Add to day, choose what happened (Ate, Nap, Potty, Play, Mood, Photo, Health or Note).','Tap a quick choice, type, or tap the microphone and just talk.','Tap “Finish it with Peony” to have her polish the words, then Save.','At pickup tap Check out.','Doing something with everyone? Use the “everyone here” button to add it to all checked-in children at once.']},
+  {id:'peony',t:'Ask Peony (she can do everything)',img:'peony',steps:['Tap the pink flower at the bottom right.','Say or type what you need, like you would text a friend: “Lucas has arrived”, “Mia napped from 1 to 2:30”, “we did arts and crafts”.','Add photos or files with the paperclip: “this is Mia and Leo at the park” saves the photo to both of their days.','Ask questions: “who is coming tomorrow?”, “who still owes this month?”, “when is Leo\'s birthday?”.','Have her set things up: “add the Rivera family, Ana and Luis, Mondays and Wednesdays, $250 a month”, “add a reminder for picture day next Friday at 10”, “Ana paid cash”.','Change how the app looks or add to it: “make it soft blush pink”, “bigger letters”, “change the welcome words to ‘where little hearts bloom’”, “put up a notice: closed Monday”, “add ‘Bring rain boots’ to the families\' quick notes”.','Every change shows up as a card with Undo. Notes to families wait for you to tap Send.']},
+  {id:'cal',t:'The calendar',img:'calendar',steps:['Each day shows how many children are coming, with colored dots for reminders, birthdays and tuition.','Tap a day to see who\'s coming, what happened, and to add a reminder for that day.','Use the arrows to change months; tap Today to come back.']},
+  {id:'fams',t:'Families, days and invitations',img:'family',steps:['Families → Add a family. Fill in names, phone and email.','Set tuition: the amount and how often.','Days they come: tap the weekdays they come every week. For random days, tap each date on the little calendar. Tap a weekly day on the calendar to skip just that one.','Tap Save and invite, then Text it. The family taps the link once and their private page opens.']},
+  {id:'pay',t:'Tuition and payments',img:'fams',steps:['Each family shows when they are next due, or past due in red.','When they pay, tap Mark as paid, choose the amount and how. The next due date moves forward on its own.','Families can schedule a payment from their page; you get a buzz and see it here.']},
+  {id:'rems',t:'Reminders',img:'reminders',steps:['Reminders → New reminder. Pick a quick idea or write your own.','Choose the day and time, and who sees it: every family or one.','Posting it buzzes their phones. Tap Done when it has passed.']},
+  {id:'notes',t:'Notes with families',img:'notes',steps:['Notes shows each family\'s conversation. A number means unread.','Type or talk, then Send. They get it on their phone.']},
+  {id:'studio',t:'Colors, names and password',img:'studio',steps:['Menu → Colors, names & password.','Pick a color set, change the teacher or daycare name, or change your password.','For anything more, ask Peony to restyle it.']},
+ ],
+ parent:[
+  {id:'p-home',t:'Your child\'s day',img:'p-home',steps:['Open the link '+(S.settings.teacher||'Nikki')+' sent you once, then add the page to your home screen.','You\'ll see check-ins, meals, naps, photos and notes as they happen.','Use the arrows to look back at other days. Tap a photo to see it big.']},
+  {id:'p-quick',t:'Quick notes',img:'p-home',steps:['Tap a quick note: on my way, running late (pick 10, 20 or 30 minutes), staying home, someone else picking up.','Or tap “Write my own note”.']},
+  {id:'p-cal',t:'Calendar',img:'p-cal',steps:['See the days your child comes, birthdays, reminders and tuition days. Tap a day for details.']},
+  {id:'p-pay',t:'Tuition',img:'p-pay',steps:['See what is due and tap Schedule a payment to pick the day and how you\'ll pay.']},
+  {id:'p-alerts',t:'Phone alerts',img:'',steps:['Menu → Phone alerts & home screen, then turn alerts on to get a buzz for check-ins, photos and notes.']},
+ ]};
+function vGuide(){
+ const G=GUIDE[S.role]||[];
+ return `<main><div class="wrap" style="padding-top:22px"><p class="hand" style="font-size:30px">step by step</p><h1 style="margin:0 0 6px">How to use ${esc(S.settings.daycare)}</h1><p class="muted" style="margin-bottom:16px">Everything in one place, with pictures. ${staff()?'And remember: Peony can do any of this for you, just ask.':''}</p>
+ <div class="chips" style="margin-bottom:22px">${G.map(g=>`<a class="chip" href="#g-${g.id}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">${esc(g.t)}</a>`).join('')}</div>
+ <div class="row" style="margin-bottom:26px"><button class="btn clay" data-tour>${I('sun')} Show me around</button>${staff()?`<button class="btn ghost" data-peony>${PEONY_ICO(24)} Ask Peony</button>`:''}</div>
+ ${G.map((g,i)=>`<section class="card guide" id="g-${g.id}" style="margin-bottom:20px"><div><p class="muted" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px">Part ${i+1}</p><h2 style="margin:2px 0 12px">${esc(g.t)}</h2><ol style="margin:0;padding-left:22px;display:grid;gap:8px">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>${g.img?`<figure><img src="/guide/${g.img}.jpg" alt="Picture: ${esc(g.t)}" loading="lazy" style="width:100%;border-radius:22px;box-shadow:var(--sh);border:6px solid var(--bg)"></figure>`:''}</section>`).join('')}
+ </div></main>`;
+}
+
+/* ───────── Nikki's own login ───────── */
+function vStaffJoin(info){
+ return landShell(`<h1>Welcome, ${esc(info.teacher)}.</h1><p class="lead hand" style="font-size:34px">this little place is yours</p>
+ <form class="form" id="staffjoin-form"><label class="f">Choose your password<input id="sj-pw" type="password" autocomplete="new-password" minlength="6"></label><label class="f">Type it again<input id="sj-pw2" type="password" autocomplete="new-password"></label>
+ <p class="err" id="sj-err"></p><button class="btn clay" type="submit">Open my studio</button></form>`);
+}
+function secondLogin(){
+ if(S.me!=='o')return '';
+ return `<h3>${T()}'s own login</h3><div id="sl">${S.hasNikki?`<p>✓ ${T()} has her own password. She sees exactly what you see.</p><button class="btn big ghost" id="sl-reset">Reset her login</button>`:`<p class="muted">Make a one-time link so ${T()} can choose her own password. Her login looks exactly like yours.</p><button class="btn big clay" id="sl-make">Make her login link</button>`}</div>`;
+}
+function mountSecondLogin(el){
+ el.querySelector('#sl-make')?.addEventListener('click',async e=>{busy(e.currentTarget,true);try{const d=await call('do',{op:'staffinvite'});const msg=`Here's your own login for ${S.settings.daycare}. Tap it once and choose your password: ${d.link}`;
+  el.querySelector('#sl').innerHTML=`<div class="linkbox">${esc(d.link)}</div><div class="row"><a class="btn big clay" href="sms:?&body=${encodeURIComponent(msg)}">${I('chat')} Text it</a><button class="btn big ghost" id="sl-copy">Copy</button></div><p class="note">Works once, for 7 days.</p>`;
+  el.querySelector('#sl-copy').addEventListener('click',()=>navigator.clipboard.writeText(msg).then(()=>toast('Copied'),()=>toast('Press and hold to copy')));refresh()}catch(x){busy(e.currentTarget,false);toast(x.message)}});
+ el.querySelector('#sl-reset')?.addEventListener('click',async e=>{if(!e.currentTarget.dataset.sure){e.currentTarget.dataset.sure=1;e.currentTarget.textContent='Tap again to reset';return}try{await call('do',{op:'staffrevoke'});await refresh();closeSheet();toast('Reset. Make her a new link from here.')}catch(x){toast(x.message)}});
+}
+
 /* ───────── events ───────── */
 document.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]');
+ if(f.id==='staffjoin-form'){
+  const a=f.querySelector('#sj-pw').value,b=f.querySelector('#sj-pw2').value;
+  if(a!==b)return f.querySelector('#sj-err').textContent='Those two don\'t match. Try once more.';
+  busy(btn,true);
+  try{const d=await call('staffjoin',{token:f.dataset.token,password:a});setToken(d.token);boot()}catch(x){busy(btn,false);f.querySelector('#sj-err').textContent=x.message}
+ }
  if(f.id==='setup-form'){
   const v=s=>f.querySelector(s).value.trim();busy(btn,true);
   try{const d=await call('setup',{teacher:v('#su-name'),daycare:v('#su-day'),code:v('#su-code'),password:f.querySelector('#su-pw').value});setToken(d.token);boot()}catch(x){busy(btn,false);f.querySelector('#su-err').textContent=x.message}
@@ -1016,7 +1288,11 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.mic!==undefined)return startMic(d.mic);
  if(d.menu!==undefined)return setMenu(!menuOpen);
- if(menuOpen&&(d.tab||d.studio!==undefined||d.help!==undefined||d.signout!==undefined))setMenu(false);
+ if(menuOpen&&(d.tab||d.studio!==undefined||d.help!==undefined||d.signout!==undefined||d.peony!==undefined||d.guide!==undefined||d.tour!==undefined))setMenu(false);
+ if(d.peony!==undefined)return openPeony();
+ if(d.tour!==undefined)return startTour();
+ if(d.guide!==undefined){ui.tab='guide';render();scrollTo(0,0);return}
+ if(d.wizard!==undefined)return wizard(0);
  if(d.signout!==undefined){if(!confirm('Sign out on this phone?'))return;setToken(null);clearInterval(poll);return boot()}
  if(d.tab){ui.tab=d.tab;ui.thread=null;ui.day=today();render();scrollTo(0,0);return}
  if(d.alertsOn!==undefined)return enableAlerts(t);
@@ -1042,7 +1318,7 @@ document.addEventListener('click',e=>{
  if(d.editrem)return sheetRem(d.editrem);
  if(d.donerem){const r=byId('rems',d.donerem);put('rems',{...r,done:true});return toast('Marked done')}
  if(d.thread!==undefined){ui.thread=d.thread||null;return render()}
- if(d.quick!==undefined){const[,t,late]=QUICK[+d.quick];if(late){lateOpen=!lateOpen;return render()}return sendQuick(t.replace('@T',S.settings.teacher||'Nikki'))}
+ if(d.quick!==undefined){const[,t,late]=quickList()[+d.quick];if(late){lateOpen=!lateOpen;return render()}return sendQuick(t.replace('@T',S.settings.teacher||'Nikki'))}
  if(d.late)return sendQuick(`I’m running late, be there in ${d.late} minutes`);
  if(d.custom!==undefined){lateOpen=false;if(ui.tab!=='msgs'){ui.tab='msgs';render()}const ta=$('#msg-text');ta?.focus();ta?.scrollIntoView({block:'center'});return}
  if(d.calD){ui.cal=d.calD;render();if(innerWidth<860)$('.agenda')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
@@ -1055,7 +1331,7 @@ document.addEventListener('click',e=>{
 let poll;
 async function boot(){
  clearInterval(poll);
- const app=$('#app'),q=new URLSearchParams(location.search),join=q.get('join');
+ const app=$('#app'),q=new URLSearchParams(location.search),join=q.get('join'),sj=q.get('staff');
  let st={};try{st=await call('status')}catch{}
  if(st.settings){S.settings=st.settings;applyPalette()}
  pushKey=st.pushKey||null;
@@ -1069,10 +1345,18 @@ async function boot(){
   }catch(e){screen='join';app.innerHTML=vJoinFail(e.message)}
   return;
  }
+ if(sj){
+  history.replaceState(null,'',location.pathname);
+  try{const d=await fetch('/api/staffjoin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:sj,check:true})}).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.error);return j});
+   S.settings=d.settings;applyPalette();setToken(null);screen='join';app.innerHTML=vStaffJoin(d);$('#staffjoin-form').dataset.token=sj;
+  }catch(e){screen='join';app.innerHTML=vJoinFail(e.message)}
+  return;
+ }
  if(!st.ready){screen='setup';app.innerHTML=vSetup();return}
  if(!token){screen='login';app.innerHTML=vLogin();return}
  try{const d=await call('state');lastJson=JSON.stringify(d);Object.assign(S,d);applyPalette()}catch(e){if(!token)return;screen='login';app.innerHTML=vLogin();return}
  screen='app';ui.tab=open&&TABS[S.role].some(t=>t[0]===open)?open:S.role==='staff'?'today':'home';render();
+ if(staff()&&!SEEN('welcomed'))setTimeout(()=>wizard(0),400);else if(!staff()&&!SEEN('toured-p'))setTimeout(startTour,600);
  poll=setInterval(()=>{if(document.visibilityState==='visible'&&!(sheet.open&&sheet.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))refresh()},20000);
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&screen==='app')refresh()});
