@@ -1,0 +1,5 @@
+# Learnings
+
+- 2026-12-18 — Blissful Littles: claude.ai artifact frames block the raw microphone (Web Speech API). Use the `dictation` capability when hosted, fall back to `webkitSpeechRecognition` when standalone, and show a keyboard-mic tip when neither exists.
+- 2026-12-18 — Artifact `db`: keep one document per child per day for logs (not one per event) to stay under the 25k-document cap; never seed sample data into the shared db, and offer it only in local mode.
+- 2026-12-18 — SVGs with a `width` attribute overflow 360–420px screens unless CSS forces `width:100%;height:auto` on every container that holds them.

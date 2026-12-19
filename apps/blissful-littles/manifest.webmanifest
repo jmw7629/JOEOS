@@ -1,0 +1,9 @@
+{
+  "name": "Blissful Littles",
+  "short_name": "Littles",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6e6dc",
+  "theme_color": "#c8643b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
