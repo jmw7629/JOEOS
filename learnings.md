@@ -7,3 +7,6 @@
 - 2026-12-19 — Netlify MCP `manage-env-vars` returns 403 when `envVarIsSecret: true` (plan limit); set as a regular variable scoped to all.
 - 2026-12-19 — Headless Chromium always reports `Notification.permission === 'denied'`; stub it with `addInitScript` to test the "turn on alerts" UI.
 - 2026-12-19 — Blissful Littles auth pattern: one teacher password (scrypt) plus per-family invite tokens stored only as SHA-256; parent sessions carry the invite version so "new link" revokes them.
+
+- 2026-12-19 · Blissful Littles: the app script is wrapped in a `{ }` block, so Playwright `page.evaluate` cannot see `S`, `today`, `call`. Seed tests via `fetch('/api/do')` with the token from localStorage. Server item ids must match `^[\w-]{4,40}$` (short ids like `f1` get "bad item").
+- 2026-12-19 · Attendance model: family `{days:[weekday ints], extra:[dates], skip:[dates]}`; a kid comes on d when not skipped and (weekday in days or d in extra). Tapping a weekly day in the picker toggles skip; tapping any other day toggles extra.
