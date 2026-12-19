@@ -1,43 +1,43 @@
 # Blissful Littles
 
-A daycare app for people who don't use apps. One page, big buttons, plain words, and a microphone wherever you'd type.
+A daycare app made for Nikki, the one teacher of Blissful Littles, and for the families she cares for. Big buttons, plain words, and a microphone wherever you'd type.
 
-**Live:** [blissful-littles.netlify.app](https://blissful-littles.netlify.app) · on a phone, open it and tap **Share → Add to Home Screen** (iPhone) or **⋮ → Install app** (Android).
+**Live:** [blissful-littles.netlify.app](https://blissful-littles.netlify.app)
 
-You can also open `index.html` in any browser or put this folder on any static host.
+## How it works
 
-**Redeploy** after changes (from this folder): `npx netlify-cli deploy --prod --dir .`, or connect the repo in Netlify with base directory `apps/blissful-littles`.
+- **Nikki signs in** with her own password. She's the only account that can see every child, family and payment.
+- **Families join by invitation only.** Nikki adds a family, taps **Invite**, and texts or emails them a private link. The link opens a portal showing only their own child(ren). **Make a new link** cancels the old one and signs out anyone using it.
+- **Messages reach phones.** Notes, photos, check-ins/outs, health notes and reminders trigger a phone alert (Web Push) for that family; parent notes and scheduled payments buzz Nikki. On iPhone, alerts work once the portal is added to the Home Screen (iOS 16.4+).
 
-## What it does
+## What Nikki can do
 
-| For teachers | For each family (own PIN-locked portal) |
+| Today | One-tap check-in/out; two-tap logs (Ate, Nap, Potty, Play, Mood, Photo, Health, Note) with quick phrases and **tap-and-talk** dictation; "Write for everyone here" |
 | --- | --- |
-| **Today**: every child on one screen with one-tap check-in / check-out | Their child's day as a live timeline, plus the past 30 days |
-| **Add to day**: Ate, Nap, Potty, Play, Mood, Health, Note, each with quick-tap phrases and **tap-and-talk** dictation | **Tell the teacher something** (a note on the child's day) |
-| **Write for everyone here**: one entry logged for every checked-in child | **Schedule a payment**: pick a day and method; it shows up for the teacher and as a reminder |
-| **Children**: profile for every child (birthday, allergies, who can pick up, emergency contact, notes) | Payment plan, status and history |
-| **Payments**: tuition plan per family (weekly / every 2 weeks / monthly), due and past-due tracking, scheduled payments, mark received, history | **Reminders** meant for everyone or just their family |
-| **Reminders**: picture day, closures and more, for everyone or one family, with quick presets | **Notes**: a simple thread with the teacher, by voice or typing |
+| Children | Profile per child: birthday, allergies, who can pick up, emergency contact, notes, photos |
+| Families | Invitations, tuition plan (weekly / 2 weeks / monthly), due and past due, scheduled payments, mark received, history |
+| Reminders | For everyone or one family, with presets; posting one sends a phone alert |
+| Notes | A message thread with each family |
+| Studio | Her palette (Terracotta, Sage, Marigold, Plum, which families see too), names, password, sign out |
 
-## Design choices for non-app people
+Families see their child's live day and the past 45 days, photos, reminders and tuition. They can schedule a payment, send Nikki notes, and add a note to their child's day.
 
-Researched against Brightwheel, Procare and Lillio (formerly HiMama). They all do check-in, daily reports, billing and parent messaging, but they're built for administrators. Blissful Littles keeps the same core and drops the rest:
+## First-time setup
 
-- **No accounts or passwords.** Tap your name, type a 4-number PIN on a phone-style keypad. The first teacher to open the app sets the teacher PIN.
-- **Two taps to log anything.** Pick what happened, tap a phrase, save. Typing is optional.
-- **Speech to text everywhere you write.** Logs, child notes, reminders and messages all have a large **Tap and talk** button. It uses Claude dictation when hosted on claude.ai and the browser's built-in speech recognition (Chrome, Edge, Safari) otherwise. If neither is available, it reminds people that the phone keyboard has a microphone key.
-- **Plain language.** "Here since 7:52", "Went home 4:10", "Past due since Fri, Dec 12". No jargon, no icons without labels.
-- **Accessibility.** 18px body text, buttons at least 44–52px, a bottom tab bar with labels, high contrast in light and dark, and no motion when reduce-motion is on.
-- **Bohemian look.** Terracotta, sage, marigold and dusty rose, a rainbow-arch and pampas illustration, and soft Fraunces headings over Nunito.
+1. Open the live link. The first screen says **Hello, Nikki**.
+2. Enter the one-time **setup code** (kept in the Netlify environment variable `SETUP_CODE`) and choose a password. After that the setup screen never appears again.
 
-## Data and storage
+## Architecture
 
-- **Standalone** (file or static host): data stays in that browser's `localStorage`. Good for a single front-desk tablet. The empty state offers **Try with sample children** (family PINs 1111 / 2222 / 3333).
-- **Hosted on claude.ai**: data syncs live to the artifact's shared database, so the teacher tablet and every parent's phone see the same thing. Daily logs are stored as one document per child per day, so concurrent writes stay small and history stays within limits.
+- `public/`: the whole app (`index.html`), service worker (`sw.js`), manifest and icon. No build step.
+- `netlify/functions/api.mjs`: one function at `/api/*`. Passwords use scrypt; sessions are HMAC-signed tokens. Each parent token is tied to the family's invitation version, so a new link revokes it. All access checks run on the server: a parent token can only read and write its own family's data and photos.
+- Storage: Netlify Blobs (`littles` for data with etag-guarded writes; `littles-photos` for photos, resized to 1600px on the phone before upload).
+- Environment variables: `SETUP_CODE`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`.
 
-## Honest limits / next steps
+**Deploy** from this folder: `npx netlify-cli deploy --prod` (functions and dependencies are built by Netlify).
 
-1. **PINs are a convenience lock, not security.** For production, move to real per-parent sign-in (e.g. Supabase Auth with magic links or SMS codes) and row-level security, so each family can only read its own child.
-2. **Payments are recorded, not charged.** To take cards or ACH, add Stripe Checkout with saved payment methods and webhooks that mark payments received automatically.
-3. **Photos** aren't included yet. Add them with object storage (not inside documents).
-4. **Push / SMS reminders.** Reminders show in the app today. Text-message delivery (e.g. Twilio) would reach the parents who never open apps at all.
+## Limits
+
+- Payments are recorded, not charged. Card or bank payments would need Stripe.
+- Alerts go to devices with the portal installed and alerts turned on. Anyone who never installs it won't get alerts; SMS (e.g. Twilio) would cover them.
+- Blobs suit one teacher and a few dozen families. Past that, move to a database (Netlify DB / Postgres).
