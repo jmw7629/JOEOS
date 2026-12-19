@@ -27,6 +27,21 @@ Families see their child's live day and the past 45 days, photos, reminders and 
 1. Open the live link. The first screen says **Hello, Nikki**.
 2. Enter the one-time **setup code** (kept in the Netlify environment variable `SETUP_CODE`) and choose a password. After that the setup screen never appears again.
 
+## Own address on noeticbyte.com
+
+Blissful Littles shares the NoeticByte domain as its own branch: **blissful.noeticbyte.com**.
+It is a separate business on a separate origin, so it shares no cookies, sign-ins, storage,
+code, server or deploys with NoeticByte. Only the domain name is shared.
+
+1. **Netlify** (project `blissful-littles` → Domain management → Add a domain): add
+   `blissful.noeticbyte.com`, then set it as the **primary domain**. Netlify then sends the
+   old `blissful-littles.netlify.app` address to the new one and issues the HTTPS certificate.
+2. **Hostinger** (noeticbyte.com → DNS / Nameservers): add a record
+   `CNAME  blissful  →  blissful-littles.netlify.app` (TTL default). Leave every other record alone.
+
+Sign-ins are kept per address, so Nikki signs in once more on the new one. Invitation links
+use whatever address the page was opened at, so send them from the new address.
+
 ## Architecture
 
 - `public/`: the whole app (`index.html`), service worker (`sw.js`), manifest and icon. No build step.
