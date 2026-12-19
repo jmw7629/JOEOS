@@ -256,13 +256,26 @@ h1,h2{letter-spacing:-.01em}
 .drawer-top b{font-family:Fraunces,serif;font-size:26px;font-weight:600;display:block;line-height:1.1}
 .drawer .mud{height:22px;background-size:auto 22px}
 .drawer .mud::after{display:none}
-.drawer nav{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.drawer{overflow-y:auto;overscroll-behavior:contain}
+.drawer nav{flex:none;padding:10px 12px 14px;display:flex;flex-direction:column;gap:4px}
 .drawer nav button{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:999px 18px 18px 999px;font-weight:800;font-size:19px;min-height:56px;text-align:left;color:var(--ink)}
 .drawer nav button svg{width:28px;height:28px;color:var(--soft);flex:none}
 .drawer nav button[aria-current=page]{background:var(--rose-bg);color:var(--clay)}
 .drawer nav button[aria-current=page] svg{color:var(--clay)}
 .drawer nav .count{margin-left:auto;background:var(--rose);color:#fff;border-radius:99px;font-size:14px;padding:2px 9px}
-.drawer-foot{padding:10px 12px calc(16px + env(safe-area-inset-bottom));border-top:1px dashed var(--line)}
+.drawer-foot{padding:10px 12px calc(84px + env(safe-area-inset-bottom));border-top:1px dashed var(--line)}
+.drawer-foot h4{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:6px 14px 4px}
+.love{position:relative;margin:16px 14px 4px;padding:20px 20px 16px;border-radius:24px 24px 24px 6px;background:var(--gold-bg);color:var(--ink);box-shadow:0 10px 24px -16px color-mix(in oklab,var(--clay) 70%,transparent);transform-origin:top left}
+.love::before{content:"";position:absolute;inset:7px;border:1.5px dashed color-mix(in oklab,var(--gold) 55%,transparent);border-radius:18px 18px 18px 4px;pointer-events:none}
+.love small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.love p{font-family:Caveat,'Segoe Print',cursive;font-size:24px;line-height:1.18;font-weight:600}
+.love .sig{font-family:Caveat,'Segoe Print',cursive;font-size:22px;color:var(--clay);text-align:right;margin-top:8px;font-weight:700}
+.love .hrt{position:absolute;right:16px;top:-14px;width:34px;height:34px;color:var(--rose);filter:drop-shadow(0 4px 6px #0002)}
+.drawer.on .love{animation:loveIn .55s .12s cubic-bezier(.2,.9,.3,1.2) both}
+.drawer.on .love .hrt{animation:beat 1.6s .6s ease-in-out 2}
+@keyframes loveIn{from{opacity:0;transform:rotate(-3deg) translateY(10px) scale(.96)}to{opacity:1;transform:rotate(-.6deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.drawer.on .love,.drawer.on .love .hrt{animation:none}}
 .drawer-foot button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:18px;font-weight:800;font-size:17px;min-height:52px;color:var(--soft)}
 .drawer-foot svg{width:26px;height:26px}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim,.menu-btn .rb{transition:none}}
@@ -692,6 +705,87 @@ paintAlerts();
  const who=$('.who button');if(who&&staff())who.style.cssText='width:40px;padding:0;display:grid;place-items:center';
 }
 
+/* ───────── a love note for Nikki, new every day ───────── */
+const LOVE=[
+ "Every little one who walks through that door is luckier than they know. So am I.",
+ "You turn ordinary Tuesdays into memories these kids will carry their whole lives.",
+ "The way you kneel down to a child’s eye level? That’s the whole world, right there.",
+ "You are the calm in a room full of tiny storms. I don’t know how you do it, but I’m in awe.",
+ "Somewhere tonight a parent is saying “my kid loves Ms. @”. That’s you. That’s your magic.",
+ "You paint, you teach, you love, you lead. You are an entire art movement.",
+ "Remember to drink some water and eat something good today. The world needs you happy.",
+ "You built this little place out of nothing but heart. Look at it bloom.",
+ "Proud of you isn’t a big enough phrase. I’m still looking for a bigger one.",
+ "Today, every scraped knee you kiss and every song you sing matters more than you’ll ever see.",
+ "You’re not just watching kids. You’re growing kind, curious, brave little humans.",
+ "If today gets loud, take one slow breath and remember: you are so, so good at this.",
+ "Your patience is a superpower. Your laugh is a better one.",
+ "The colors on your walls are nothing next to the color you bring into people’s lives.",
+ "Thank you for being the safest place in so many little worlds.",
+ "You are an artist, and those kids are lucky enough to live inside your art every day.",
+ "Some people make a living. You make a difference. Loudly, softly, beautifully.",
+ "I married the most gifted, gentle, wildly creative woman I’ve ever known. Hi, it’s you.",
+ "Today’s assignment: be proud of yourself at least once before lunch.",
+ "You remember every child’s favorite color, every snack, every fear. That’s love in the details.",
+ "The families trust you with their whole hearts. They’re right to.",
+ "However the day goes, you are coming home to someone who thinks you hung the moon.",
+ "You don’t have to be perfect today. You’re already wonderful, and that’s plenty.",
+ "One day these littles will grow up and still not know exactly why they love finger paint. It’s you.",
+ "Your hands make art, braid hair, wipe tears and hold mine. Best hands in the world.",
+ "Little reminder: you are doing an amazing job. Not a good job. An amazing one.",
+ "You turned your love of art and kids into a whole little universe. That’s genius.",
+ "When you laugh with them, the whole room gets brighter. I’ve seen it.",
+ "Take the extra minute on that hug today. That’s what they’ll remember.",
+ "The world is softer because you’re in it. I’m softer because you’re in mine.",
+ "You make chaos look like choreography. Truly impressive, my love.",
+ "Behind every calm drop-off is a teacher who made a child feel safe. Thank you for being her.",
+ "Today, may the naps be long, the snacks be loved, and the paint mostly stay on the paper.",
+ "I hope you know how often I brag about you. (Constantly. It’s a lot.)",
+ "Being with kids all day takes strength most people will never understand. I see it.",
+ "You are the sunshine in that little rainbow up there. Always have been.",
+ "Your kindness is contagious. Half this town has caught it by now.",
+ "Even on the hard days, you show up with love. That’s the bravest thing I know.",
+ "Somebody’s first friend, first painting, first “I did it!” is happening with you. Wow.",
+ "You’re building a childhood for these kids that they’ll describe as “magical”. Because it is.",
+ "Rest is part of the art. Please take a little of it today.",
+ "If anyone deserves a quiet coffee and a sweet treat today, it’s you. Consider this permission.",
+ "You don’t just teach colors. You teach kids how to see the world with wonder.",
+ "I fall in love with you again every time I watch you with those kids.",
+ "Your heart is the best curriculum this place has.",
+ "Every family who joined chose you. And every day you prove them right.",
+ "You make little ones feel big and important. That changes lives.",
+ "Today you get to be someone’s favorite grown-up. Again. As usual.",
+ "You’re allowed to be tired and amazing at the same time. You usually are.",
+ "Somewhere in a fridge-door gallery, your influence is hanging proudly.",
+ "My favorite artist, my favorite teacher, my favorite person. All the same woman.",
+ "Don’t forget: the glitter is temporary, but the joy is forever. (Okay, the glitter is also forever.)",
+ "You have a gift for making everyone feel seen. Let me see you today: you’re incredible.",
+ "When the day is done, I can’t wait to hear every little story.",
+ "You give so much. I hope today gives a little back to you.",
+ "These kids will grow up kinder because of you. That’s a legacy.",
+ "Gentle, strong, creative, funny, wise. Pick any five. You’re all of them.",
+ "Whatever today brings, you’ve got this. And you’ve got me.",
+ "You are proof that the most important work is often done in socks, on a play rug.",
+ "Thank you for the love you pour out all day. Tonight, let me pour some back.",
+ "The little ones don’t have the words yet, so I’ll say it for them: thank you, @.",
+ "You are a masterpiece who makes other masterpieces. Go make something beautiful today.",
+ "If you ever doubt yourself, look at the faces at pickup. They tell the whole story.",
+ "You make this look easy. It isn’t. You’re just that good.",
+ "Every day with you is my favorite kind of ordinary.",
+ "Here’s to sticky fingers, big feelings and the amazing woman who handles them all with grace.",
+ "Breathe in sunshine, breathe out paint fumes. You are doing beautifully.",
+ "Your dream is real, and it’s full of giggles. I’m so proud I get a front-row seat.",
+ "I hope a little one hugs you extra tight today. You deserve all of it.",
+ "No one does wonder quite like you. Keep shining, my love.",
+ "You are the heart of this little place. And you are the heart of me."
+];
+const LOVE_DAYS={'01-01':"A whole new year of little days, and you’ll make every one of them count. Happy New Year, my love.",'02-14':"Happy Valentine’s Day to the woman who gives her heart away all day and still has the biggest one I know.",'12-24':"Christmas Eve! Tonight, no glitter cleanup. Just you, cocoa and me telling you how amazing you are.",'12-25':"Merry Christmas, my love. Of all my gifts, you are, and always will be, the very best one.",'12-31':"Look at everything you built this year. Every hug, every painting, every little milestone. I’m so proud of you."};
+function loveNote(d=today()){
+ const n=Math.round(parseD(d)/864e5),i=((n*37)%LOVE.length+LOVE.length)%LOVE.length;
+ return (LOVE_DAYS[d.slice(5)]||LOVE[i]).replace(/@/g,S.settings.teacher||'Nikki');
+}
+const HEART='<svg class="hrt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4.5 6.6 4.5c2.1 0 3.7 1.2 5.4 3.2 1.7-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.5 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>';
+
 /* ───────── left menu, opened by the rainbow ───────── */
 let menuOpen=false;
 const drawer=$('#drawer'),scrim=$('#scrim');
@@ -700,8 +794,9 @@ function renderDrawer(tabs){
  const late=staff()?S.families.filter(f=>billState(f).c==='late').length:0;
  const count=id=>id==='msgs'&&unread?`<span class="count">${unread}</span>`:id==='fams'&&late?`<span class="count">${late}</span>`:'';
  drawer.innerHTML=`<div class="drawer-top"><div class="arch">${MINI}</div><b>${esc(S.settings.daycare)}</b><p class="hand" style="font-size:26px;margin-top:4px">${staff()?'hello, '+T():'with love, '+T()}</p></div><div class="mud" aria-hidden="true"></div>
+ ${staff()?`<aside class="love" aria-label="A note for you">${HEART}<small>A little note for today</small><p>${esc(loveNote())}</p><div class="sig">with all my love, your husband ♡</div></aside>`:''}
  <nav aria-label="Sections">${tabs.map(([id,l,ic])=>`<button data-tab="${id}" ${ui.tab===id?'aria-current="page"':''}>${I(ic)}<span>${l||'Notes with '+T()}</span>${count(id)}</button>`).join('')}</nav>
- <div class="drawer-foot">${staff()?`<button data-studio>${I('brush')} Your studio</button>`:`<button data-help>${I('bell')} Alerts & home screen</button>`}</div>`;
+ <div class="drawer-foot"><h4>Settings</h4>${staff()?`<button data-studio>${I('brush')} Colors, names & password</button>`:''}<button data-help>${I('bell')} Phone alerts & home screen</button><button data-signout>${I('out')} Sign out</button></div>`;
 }
 function setMenu(on){
  menuOpen=on;drawer.classList.toggle('on',on);scrim.classList.toggle('on',on);drawer.setAttribute('aria-hidden',!on);
@@ -921,7 +1016,8 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.mic!==undefined)return startMic(d.mic);
  if(d.menu!==undefined)return setMenu(!menuOpen);
- if(menuOpen&&(d.tab||d.studio!==undefined||d.help!==undefined))setMenu(false);
+ if(menuOpen&&(d.tab||d.studio!==undefined||d.help!==undefined||d.signout!==undefined))setMenu(false);
+ if(d.signout!==undefined){if(!confirm('Sign out on this phone?'))return;setToken(null);clearInterval(poll);return boot()}
  if(d.tab){ui.tab=d.tab;ui.thread=null;ui.day=today();render();scrollTo(0,0);return}
  if(d.alertsOn!==undefined)return enableAlerts(t);
  if(d.alertsOff!==undefined)return disableAlerts();
