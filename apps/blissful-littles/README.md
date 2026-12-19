@@ -2,7 +2,11 @@
 
 A daycare app for people who don't use apps. One page, big buttons, plain words, and a microphone wherever you'd type.
 
-Open `index.html` in any browser, or host the folder on any static host. On a phone, use **Add to Home Screen** and it behaves like an installed app.
+**Live:** [blissful-littles.netlify.app](https://blissful-littles.netlify.app) · on a phone, open it and tap **Share → Add to Home Screen** (iPhone) or **⋮ → Install app** (Android).
+
+You can also open `index.html` in any browser or put this folder on any static host.
+
+**Redeploy** after changes (from this folder): `npx netlify-cli deploy --prod --dir .`, or connect the repo in Netlify with base directory `apps/blissful-littles`.
 
 ## What it does
 
